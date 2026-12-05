@@ -42,7 +42,7 @@
       "tier": "default",
       "layout": "MANGA / ANIME",
       "mode": "BALANCED",
-      "style": "Korean full-color fantasy manhwa: crisp ink line art, cel shading, expressive drawn eyes and faces, vibrant colors and magical glows, richly illustrated environments, 2D animation keyframe aesthetic. No photographic skin, live action, 3D render or four-panel collage.",
+      "styleSHA256": "6d17fdabfc4a5fb770d5e7a2a7222bd9894d9e418fa9d365ba2b121ded945e2f",
       "layoutSettings": {
         "sceneCount": null,
         "minDuration": 3,

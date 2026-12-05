@@ -1,3 +1,4 @@
+import {withDirectorStyleHash} from './pipeline-director-matched.mjs?v=private-benchmarks-20261204';
 import {completedProductionEvidence,productionCalibrationSummary} from './pipeline-production-calibration.mjs?v=production-components-20261031';
 import {qualityBlockedProductionEvidence} from './pipeline-production-components.mjs?v=production-components-20261031';
 import {migrateDirectorForecast,directorProfileOptions,directorTimingLabel} from './pipeline-director-calibration.mjs?v=pipeline-review-20261121';
@@ -41,7 +42,7 @@ async function loadStudioSettings({refresh=false,initial=false}={}){
     if(!studioProject)throw Error('No saved Studio project. Practical checks remain the default scenario.');
     $('studioProject').replaceChildren(...projects.map(p=>new Option(p.name,p.id,p.id===studioProject,p.id===studioProject)));
     const requestedId=studioProject;
-    const profile=await helperJson('/studio/planner-profile?project='+encodeURIComponent(requestedId),key);
+    const profile=await withDirectorStyleHash(await helperJson('/studio/planner-profile?project='+encodeURIComponent(requestedId),key));
     if(requestedId!==studioProject)return;
     const previous=profile.lastProductionStrategy ? ` · last recorded run: ${strategyLabel(profile.lastProductionStrategy)}` : '';
     $('studioProfileSummary').textContent=profileSummary(profile)+` · next run: ${strategyLabel(profile.generationStrategy ?? 'align')}${previous}`;
@@ -368,7 +369,7 @@ async function start(){
     const response=await fetch('./pipeline-evidence.json?v=one-hour-speed-20261028');if(!response.ok)throw Error('Calibration could not load. Open through the local preview or website server.');evidence=await response.json();
     try{const productionReply=await fetch('./pipeline-production-calibration.json?v=production-components-20261031');if(productionReply.ok)evidence.productionCalibration=await productionReply.json();}catch{ /* Missing current production proof never replaces historical timing. */ }
     try{const qcReply=await fetch('./pipeline-qc-calibration.json?v=production-components-20261031');if(qcReply.ok)evidence.qcCalibration=await qcReply.json();}catch{ /* Retain prior history/assumptions if the optional study is unavailable. */ }
-    const directorReply=await fetch('./pipeline-director-calibration.json?v=production-components-20261031');
+    const directorReply=await fetch('./pipeline-director-calibration.json?v=private-benchmarks-20261204');
     if(directorReply.ok)evidence.directorCalibration=await directorReply.json();
     $('directorProfile').innerHTML=directorProfileOptions(evidence);
     const concurrencyResponse=await fetch('./pipeline-concurrency.json');

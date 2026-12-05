@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {matchedDirectorProfile} from './pipeline-director-matched.mjs';
+import {createHash} from 'node:crypto';
+import {matchedDirectorProfile,withDirectorStyleHash} from './pipeline-director-matched.mjs';
 const fixture=()=>{
  const conditions={model:'gpt-6-luna',tier:'default',parallelism:4,reasoning:'Balanced',
   sourceVisualOverlap:true,acceptedVisualDispatchVersion:2,storyboardReviewCapacityVersion:2,ownershipResolutionVersion:2,layoutSettings:{imagesPerMinute:8}};
@@ -91,4 +92,16 @@ test('effective cadence tolerates only tiny real planner floating-point roundtri
   else x.p.inputCadencePerMinute=5.884425316359274;
   assert.equal(matchedDirectorProfile(x.config,x.profile,x.evidence),null,field+' remains strict');
  }
+});
+
+test('a private style matches the public receipt by exact UTF-8 hash',async()=>{
+ const f=fixture();
+ const style='Warm rim light and crisp linework — high contrast';
+ f.profile.directorCalibrationProfile.style=style;
+ f.p.conditions.styleSHA256=createHash('sha256').update(style).digest('hex');
+ const enriched=await withDirectorStyleHash(f.profile);
+ assert.equal(matchedDirectorProfile(f.config,enriched,f.evidence),f.p);
+ assert.equal(f.profile.directorCalibrationProfile.styleSHA256,undefined);
+ const altered={directorCalibrationProfile:{...f.profile.directorCalibrationProfile,style:style+' '}};
+ assert.equal(matchedDirectorProfile(f.config,await withDirectorStyleHash(altered),f.evidence),null);
 });

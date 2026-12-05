@@ -42,3 +42,12 @@ export function matchedDirectorProfile(config,profile,evidence){
   .sort((a,b)=>(b.observedAt||0)-(a.observedAt||0));
  return profiles.map(p=>matchingProfile(config,profile,p)).find(Boolean)||null;
 }
+
+export async function withDirectorStyleHash(profile) {
+ const conditions=profile?.directorCalibrationProfile;
+ if(typeof conditions?.style!=='string'||!globalThis.crypto?.subtle)return profile;
+ const bytes=new TextEncoder().encode(conditions.style);
+ const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+ const styleSHA256=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+ return {...profile,directorCalibrationProfile:{...conditions,styleSHA256}};
+}
