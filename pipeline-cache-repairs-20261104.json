@@ -316,12 +316,10 @@
     "rejections": [
       {
         "shotId": "shot-4b43f2baf44d4a5d",
-        "imagePath": "ch-d21a94512449410b/shot-4b43f2baf44d4a5d-close-0-mounted4090-scene02.png",
         "reason": "Christopher has a free outstretched hand despite wrists specified tied behind him."
       },
       {
         "shotId": "shot-52fa199b12894019",
-        "imagePath": "ch-d21a94512449410b/shot-52fa199b12894019-close-0-mounted4090-scene02.png",
         "reason": "An incomplete woman is represented by legs on Jonathan's lap without a connected torso/head."
       }
     ],
